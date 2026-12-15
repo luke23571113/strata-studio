@@ -143,9 +143,9 @@ a {
   top: 32px;
   right: 32px;
   width: 260px;
-  max-height: calc(100% - 100px);
+  max-height: calc(100% - 64px);
   overflow-y: auto;
-  padding: 24px;
+  padding: 20px;
   background: #0b100dcc;
   scrollbar-width: thin;
 }
@@ -156,17 +156,17 @@ a {
   min-width: 0;
 }
 .control-group + .control-group {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 .control-group legend {
-  width: 100%;
-  padding: 0 0 14px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--border);
+  padding: 0;
+  margin-bottom: 14px;
+  color: var(--accent);
   font-size: 14px;
+  font-weight: 600;
 }
 .slider-control + .slider-control {
-  margin-top: 22px;
+  margin-top: 16px;
 }
 .slider-heading,
 .range-labels {
@@ -187,11 +187,29 @@ a {
 input[type='range'] {
   display: block;
   width: 100%;
-  margin: 10px 0 5px;
-  height: 22px;
+  margin: 2px 0 0;
+  height: 24px;
+  outline-offset: 0;
   accent-color: var(--accent);
   cursor: ew-resize;
   touch-action: pan-y;
+}
+@media (forced-colors: none) {
+  input[type='range'] {
+    appearance: none;
+    background: linear-gradient(#687367, #687367) center / 100% 3px no-repeat;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  input[type='range']::-moz-range-thumb {
+    border: 0;
+    background: var(--accent);
+  }
 }
 
 /* Mobile controls and graphics fallback */
@@ -245,7 +263,6 @@ input[type='range'] {
     right: 14px;
     width: auto;
     max-height: 35%;
-    padding: 20px;
   }
   .drawer-open .control-panel {
     display: block;
